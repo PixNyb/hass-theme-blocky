@@ -5,10 +5,34 @@
 # ---
 
 Blocky: &base
-  gap-width: 16px
-  spacing: calc(var(--gap-width) / 2)
-  border-width: calc(var(--gap-width) / 2)
+  # Shared Blocky settings; all color variants inherit these defaults.
+  # Spacing and surface geometry
+  blocky-gap-width: 16px
+  blocky-spacing: calc(var(--blocky-gap-width) / 2)
+  blocky-border-width: calc(var(--blocky-gap-width) / 2)
+  blocky-border-radius: "0px"
+  blocky-card-border-width: "0px"
 
+  # Transition timing
+  blocky-animation-duration-fast: 120ms
+
+  # Dashboard layout and tile sizing
+  blocky-grid-row-height: 64px
+  blocky-section-column-min-width: "320px"
+  blocky-section-column-max-width: "500px"
+  blocky-tile-icon-size: 44px
+  blocky-tile-content-inset: 5px
+  blocky-tile-vertical-inline-inset: 4px
+
+  # Card feature spacing and more-info controls
+  blocky-feature-height: var(--blocky-tile-icon-size)
+  blocky-feature-button-spacing: var(--blocky-spacing)
+  blocky-more-info-control-size: 48px
+
+  # Mini Media Player integration
+  blocky-mmp-overlay-color-stop: 75%
+
+  # Palette primitives and aliases
   clr-background: "rgb(var(--rgb-background))"
   clr-background-card: "rgb(var(--rgb-background-card))"
   clr-background-header: "rgba(var(--rgb-background-header), 1)"
@@ -21,7 +45,7 @@ Blocky: &base
   background-header-color: var(--clr-background-header)
   text-color: var(--clr-text)
 
-  # Blocky Theme colors
+  # Base palette colors
   clr-white: "rgb(var(--rgb-white))"
   clr-white-darker: "rgb(var(--rgb-white-darker))"
   clr-white-lighter: "rgb(var(--rgb-white-lighter))"
@@ -154,7 +178,7 @@ Blocky: &base
   clr-quaternary: var(--clr-cyan)
   rgb-quaternary: var(--rgb-cyan)
 
-  # Main Interface Colors
+  # Semantic interface colors
   divider-color: var(--clr-background)
   primary-color: var(--clr-primary)
   rgb-primary-color: var(--rgb-primary)
@@ -180,6 +204,54 @@ Blocky: &base
   rgb-text-primary-color: var(--rgb-text)
   rgb-card-background-color: var(--rgb-background-card)
 
+  # Home Assistant tokens derived from the Blocky settings above.
+  ha-border-radius-square: var(--blocky-border-radius)
+  ha-border-radius-sm: var(--ha-border-radius-square)
+  ha-border-radius-md: var(--ha-border-radius-square)
+  ha-border-radius-lg: var(--ha-border-radius-square)
+  ha-border-radius-xl: var(--ha-border-radius-square)
+  ha-border-radius-2xl: var(--ha-border-radius-square)
+  ha-border-radius-3xl: var(--ha-border-radius-square)
+  ha-border-radius-4xl: var(--ha-border-radius-square)
+  ha-border-radius-5xl: var(--ha-border-radius-square)
+  ha-border-radius-6xl: var(--ha-border-radius-square)
+  ha-border-radius-pill: var(--ha-border-radius-square)
+  ha-border-radius-circle: var(--ha-border-radius-square)
+  ha-picture-border-radius: var(--ha-border-radius-square)
+  ha-picture-border-radius-sm: var(--ha-border-radius-square)
+
+  ha-color-primary-05: "color-mix(in srgb, var(--clr-primary) 12%, black)"
+  ha-color-primary-10: "color-mix(in srgb, var(--clr-primary) 24%, black)"
+  ha-color-primary-20: "color-mix(in srgb, var(--clr-primary) 50%, black)"
+  ha-color-primary-30: "color-mix(in srgb, var(--clr-primary) 75%, black)"
+  ha-color-primary-40: var(--clr-primary)
+  ha-color-primary-50: "color-mix(in srgb, var(--clr-primary) 80%, white)"
+  ha-color-primary-60: "color-mix(in srgb, var(--clr-primary) 60%, white)"
+  ha-color-primary-70: "color-mix(in srgb, var(--clr-primary) 40%, white)"
+  ha-color-primary-80: "color-mix(in srgb, var(--clr-primary) 25%, white)"
+  ha-color-primary-90: "color-mix(in srgb, var(--clr-primary) 12%, white)"
+  ha-color-primary-95: "color-mix(in srgb, var(--clr-primary) 6%, white)"
+
+  ha-color-focus: var(--clr-primary)
+  ha-color-text-primary: var(--clr-text)
+  ha-color-text-secondary: var(--clr-text-secondary)
+  ha-color-text-disabled: var(--clr-text-disabled)
+  ha-color-text-link: var(--clr-primary)
+  ha-color-surface-default: var(--clr-background-card)
+  ha-color-surface-low: var(--clr-background)
+  ha-color-surface-lower: var(--clr-background)
+  ha-color-on-surface-default: var(--clr-text)
+  ha-color-form-background: var(--clr-background-card)
+  ha-color-form-background-hover: var(--clr-background)
+  ha-color-form-background-disabled: var(--clr-background-card)
+  ha-outlined-icon-button-outline-color: var(--clr-primary)
+  ha-button-border-radius: var(--ha-border-radius-square)
+  ha-icon-button-border-radius: var(--ha-border-radius-square)
+  ha-tile-icon-border-radius: var(--ha-border-radius-square)
+  ha-badge-border-radius: var(--ha-border-radius-square)
+  ha-animation-duration-fast: var(--blocky-animation-duration-fast)
+  ha-ripple-hover-duration: var(--ha-animation-duration-fast)
+
   light-theme-text-color: var(--clr-text)
   light-theme-secondary-color: var(--clr-text-secondary)
   light-theme-disabled-color: var(--clr-text-disabled)
@@ -187,7 +259,7 @@ Blocky: &base
   light-theme-secondary-background-color: var(--clr-background-card)
   dark-theme-base-color: var(--clr-black)
 
-  # Text Colors
+  # Text colors
   text-primary-color: var(--clr-text)
   primary-text-color: var(--text-primary-color)
   secondary-text-color: var(--clr-text-secondary)
@@ -209,14 +281,14 @@ Blocky: &base
   app-header-border-bottom: none
   mdc-top-app-bar-fixed-box-shadow: none
 
-  # Sidebar Menu
+  # Sidebar menu
   sidebar-icon-color: var(--clr-text-secondary)
   sidebar-text-color: var(--sidebar-icon-color)
   sidebar-background-color: var(--clr-background-header)
   sidebar-selected-icon-color: var(--primary-color)
   sidebar-selected-text-color: var(--sidebar-selected-icon-color)
 
-  # Icons
+  # Icon states
   paper-item-icon-color: var(--icon-primary-color)
   paper-item-icon-active-color: var(--primary-color)
   icon-primary-color: currentcolor
@@ -232,7 +304,7 @@ Blocky: &base
   paper-slider-active-color: var(--paper-slider-knob-color)
   paper-slider-secondary-color: var(--primary-color)
 
-  # Labels
+  # Badges and labels
   label-badge-background-color: var(--clr-background-card)
   label-badge-text-color: var(--clr-text)
   label-badge-red: var(--clr-red)
@@ -246,7 +318,7 @@ Blocky: &base
   mdc-button-outline-width: 1px
   mdc-button-disabled-ink-color: var(--disabled-text-color)
 
-  # Energy
+  # Energy dashboard
   energy-grid-consumption-color: var(--clr-purple)
   energy-grid-return-color: var(--clr-green)
   energy-solar-color: var(--clr-yellow)
@@ -256,20 +328,23 @@ Blocky: &base
   energy-gas-color: var(--clr-deep-orange)
   energy-water-color: var(--clr-blue)
 
-  # Cards
+  # Cards and surfaces
   card-background-color: var(--clr-background-card)
   ha-card-background: var(--clr-background-card)
   ha-card-border-color: transparent
   paper-dialog-background-color: var(--card-background-color)
   paper-listbox-background-color: var(--card-background-color)
   paper-card-background-color: var(--card-background-color)
-  ha-card-border-radius: 0
-  ha-config-card-border-radius: 0
-  ha-dialog-border-radius: 0
-  mdc-shape-small: 0
-  ha-card-border-width: 0
+  ha-card-border-radius: var(--ha-border-radius-square)
+  ha-card-features-border-radius: var(--ha-border-radius-square)
+  ha-config-card-border-radius: var(--ha-border-radius-square)
+  ha-dialog-border-radius: var(--ha-border-radius-square)
+  ha-section-border-radius: var(--ha-border-radius-square)
+  ha-label-badge-border-radius: var(--ha-border-radius-square)
+  mdc-shape-small: var(--ha-border-radius-square)
+  ha-card-border-width: var(--blocky-card-border-width)
 
-  # Switches
+  # Switches and radio controls
   switch-checked-button-color: var(--primary-color)
   switch-checked-track-color: var(--primary-color)
   switch-unchecked-button-color: var(--clr-gray)
@@ -277,30 +352,30 @@ Blocky: &base
   mdc-radio-unchecked-color: var(--clr-dark-gray)
   mdc-radio-checked-color: var(--primary-color)
 
-  # Toggles
+  # Toggle controls
   paper-toggle-button-checked-button-color: var(--switch-checked-button-color)
   paper-toggle-button-checked-bar-color: var(--switch-checked-track-color)
   paper-toggle-button-unchecked-button-color: var(--switch-unchecked-button-color)
   paper-toggle-button-unchecked-bar-color: var(--switch-unchecked-track-color)
 
-  # Color Picker
-  ha-color-picker-wheel-borderwidth: var(--border-width)
+  # Color picker
+  ha-color-picker-wheel-borderwidth: var(--blocky-border-width)
   ha-color-picker-wheel-bordercolor: var(--clr-background-card)
   ha-color-picker-wheel-shadow: none
-  ha-color-picker-marker-borderwidth: var(--border-width)
+  ha-color-picker-marker-borderwidth: var(--blocky-border-width)
   ha-color-picker-marker-bordercolor: var(--clr-background-card)
 
-  # Table
+  # Tables
   table-row-background-color: var(--clr-background)
   table-row-alternative-background-color: var(--clr-background-card)
   data-table-background-color: var(--clr-background)
 
-  # Dropdowns
+  # Dropdowns and menus
   material-background-color: var(--clr-background-card)
   material-secondary-background-color: var(--clr-background)
   mdc-theme-surface: var(--clr-background-card)
 
-  # Pre/Code
+  # Code blocks and editors
   markdown-code-background-color: var(--clr-background-card)
   code-editor-background-color: var(--clr-background-card)
 
@@ -308,7 +383,7 @@ Blocky: &base
   mdc-checkbox-unchecked-color: var(--clr-dark-gray)
   mdc-checkbox-disable-color: var(--disabled-text-color)
 
-  # Input
+  # Inputs and form controls
   input-fill-color: var(--clr-background-card)
   input-dropdown-icon-color: var(--icon-primary-color)
   input-ink-color: var(--clr-text)
@@ -329,286 +404,411 @@ Blocky: &base
   mdc-text-field-dropdown-icon-color: var(--input-dropdown-icon-color)
   mdc-text-field-hover-line-color: var(--input-hover-line-color)
 
-  feature-border-radius: 0
-  feature-height: 60px
-  feature-button-spacing: var(--spacing)
-  md-dialog-container-shape: 0
-  control-switch-border-radius: 0
-  control-select-border-radius: 0
-  control-select-button-border-radius: 0
+  # Card features and shared controls
+  ha-card-feature-gap: var(--blocky-gap-width)
+  ha-card-feature-column-gap: var(--blocky-gap-width)
+  control-button-border-radius: var(--ha-border-radius-square)
+  control-button-background-color: var(--clr-background)
+  control-button-background-opacity: 1
+  md-dialog-container-shape: var(--ha-border-radius-square)
+  control-switch-border-radius: var(--ha-border-radius-square)
+  control-number-buttons-border-radius: var(--ha-border-radius-square)
+  control-number-buttons-background-color: var(--clr-background)
+  control-number-buttons-background-opacity: 1
+  control-slider-border-radius: var(--ha-border-radius-square)
+  control-select-border-radius: var(--ha-border-radius-square)
+  control-select-button-border-radius: var(--ha-border-radius-square)
   control-select-background: var(--clr-background)
+  control-select-background-opacity: 1
 
-  mini-media-player-button-color: rgba(var(--rgb-background), .6)
+  # Mini Media Player integration
   mini-media-player-overlay-color: rgba(var(--rgb-background-card), .8)
   mini-media-player-overlay-base-color: var(--clr-text)
   mini-media-player-overlay-accent-color: var(--clr-primary)
-  mini-media-player-overlay-info-color: var(--clr-secondary)
-  mini-media-player-overlay-color-stop: 75%
-  mini-media-player-progress-height: var(--border-width)
+  mini-media-player-media-cover-info-color: var(--clr-secondary)
+  mini-media-player-overlay-color-stop: var(--blocky-mmp-overlay-color-stop)
+  mini-media-player-progress-height: var(--blocky-border-width)
 
-  stack-card-gap: var(--gap-width)
-  grid-card-gap: var(--gap-width)
-  masonry-view-card-margin: calc(var(--gap-width) / 2) calc(var(--gap-width) / 2) var(--gap-width) calc(var(--gap-width) / 2)
-  ha-section-grid-row-height: 64px
+  # Dashboard layout and view grids
+  stack-card-gap: var(--blocky-gap-width)
+  grid-card-gap: var(--blocky-gap-width)
+  horizontal-stack-card-gap: var(--blocky-gap-width)
+  vertical-stack-card-gap: var(--blocky-gap-width)
+  masonry-view-card-margin: var(--blocky-spacing) var(--blocky-spacing) var(--blocky-gap-width) var(--blocky-spacing)
+  ha-view-sections-column-gap: var(--blocky-gap-width)
+  ha-view-sections-column-min-width: var(--blocky-section-column-min-width)
+  ha-view-sections-column-max-width: var(--blocky-section-column-max-width)
+  ha-view-sections-narrow-column-gap: var(--blocky-spacing)
+  ha-view-sections-row-gap: var(--blocky-gap-width)
+  ha-view-sections-row-height: var(--blocky-grid-row-height)
+  ha-section-grid-column-gap: var(--blocky-gap-width)
+  ha-section-grid-row-gap: var(--blocky-gap-width)
+  ha-section-grid-row-height: var(--blocky-grid-row-height)
+  ha-section-background-color: var(--clr-background-card)
+  ha-panel-background: var(--clr-background)
+  ha-panel-toolbar-background: var(--clr-background)
+  ha-data-table-background: var(--clr-background)
 
-  # UI eXtension
+  # UIX styles for elements without Home Assistant theme variables
   uix-theme: "Blocky"
 
-  uix-sidebar-yaml: |
-    .: |
-      a.iron-selected paper-icon-item::before {
-        border-radius: 0;
+  # App-wide button feedback
+  uix-root-yaml: |
+    "* $$ ha-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
       }
+    "* $$ ha-outlined-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+
+  # Profile badge styling
+  uix-sidebar-yaml: |
     a.profile paper-icon-item ha-user-badge:
       $: |
         .initials {
-          border-radius: 0 !important;
+          border-radius: var(--ha-border-radius-square) !important;
           color: var(--clr-primary-dark) !important;
         }
 
+  # View-level spacing and controls
   uix-view-yaml: |
     "*:first-child":
       $:
         .: |
           hui-view-badges {
-            margin-bottom: var(--spacing) !important;
-          }
-          div.edit-mode hui-card-options:hover {
-            outline: var(--border-width) solid var(--clr-dark-gray);
+            margin-bottom: var(--blocky-spacing) !important;
           }
         hui-view-badges:
           $:
             .: |
               .badges {
-                gap: var(--gap-width) !important;
+                gap: var(--blocky-gap-width) !important;
               }
-            hui-entity-badge:
-              $:
-                ha-badge:
-                  $: |
-                    .badge {
-                      border-radius: 0 !important;
-                    }
-        hui-view-header:
-          $:
-            hui-view-badges:
-              $:
-                hui-entity-badge:
-                  $:
-                    ha-badge:
-                      $: |
-                        .badge {
-                          border-radius: 0 !important;
-                        }
+    "* $$ ha-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+    "* $$ ha-outlined-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
 
+  # Card styles: native Home Assistant components, then custom integrations.
   uix-card-yaml: |
+    # Shared card behavior
     .: |
       ha-card {
-        transition: none;
+        transition: all var(--ha-animation-duration-fast) ease-out;
       }
-      ha-card .container:has(hui-card-features):not(.horizontal) .content {
-        flex-grow: 0;
-      }
-      ha-card .container:not(.horizontal) hui-card-features {
-        margin-top: auto;
-      }
-      ha-card.type-tile {
-        padding: 7px;
-      }
-      ha-card.type-tile ha-ripple {
-        inset: var(--border-width);
-      }
-      ha-card.type-button,
-      ha-card.type-picture,
-      ha-card.type-picture-entity,
-      ha-card.type-picture-glance,
-      ha-card.type-picture-elements {
-        padding: var(--border-width);
-      }
-      ha-card.type-button ha-ripple,
-      ha-card.type-picture-entity .footer,
-      ha-card.type-picture-glance .box {
-        margin: var(--border-width);
-      }
-      ha-card.type-glance .entity:focus {
-        border-radius: 0 !important;
-        background: var(--clr-background);
-      }
-      ha-card.type-media-control,
-      ha-card.type-custom-mini-media-player {
-        border: var(--border-width) solid var(--clr-background-card);
-      }
-      ha-card.type-custom-mini-media-player .mmp-player {
-        padding-left: calc(16px - var(--border-width)) !important;
-        padding-right: calc(16px - var(--border-width)) !important;
-      }
-      ha-card.type-custom-mini-media-player[artwork*="full-cover"].--has-artwork .mmp-player {
-        background: linear-gradient(to top, rgba(var(--rgb-background-card), 1) calc(var(--border-width) * 1.5), rgba(var(--rgb-background-card), .8) 50%, rgba(var(--rgb-background-card), .4) 80%, rgba(var(--rgb-background-card), 0) 100%) !important;
-      }
-    ha-full-calendar:
-      $:
-        ha-button-toggle-group:
-          $: |
-            ha-icon-button {
-              border-radius: 0 !important;
-            }
-    ha-tile-icon:
-      .: |
-        ha-tile-icon {
-          padding: 8px !important;
-        }
+    # Native tile layout and feature controls
+    ha-tile-container:
       $: |
-        .container {
-          --mdc-icon-size: 24px;
-          border-radius: 0 !important;
-          width: 40px !important;
-          height: 40px !important;
+        .container:not(.inline) .content {
+          margin-inline: var(--blocky-tile-content-inset);
+          padding-inline: var(--blocky-tile-content-inset) !important;
         }
-    hui-card-features:
-      .: |
-        :host {
-          margin-top: auto;
+        .container:not(.inline) .content.vertical {
+          margin: var(--blocky-tile-content-inset) var(--blocky-tile-vertical-inline-inset);
+          padding: var(--blocky-tile-content-inset) var(--blocky-tile-vertical-inline-inset) !important;
         }
-      $:
-        .: |
-          .container {
-            padding: 0 10px 10px 10px !important;
+        .container.inline.has-features-below .row {
+          align-items: flex-start;
+        }
+        .container.inline.has-features-below .content:not(.vertical) {
+          align-items: flex-start !important;
+          margin-block: var(--blocky-tile-content-inset) !important;
+          padding-block: var(--blocky-tile-content-inset) !important;
+        }
+        :host(:has(> hui-card-features[slot="features"])) .container:not(.inline) .content:not(.vertical) {
+          flex: 0 0 auto !important;
+          align-items: flex-start !important;
+          margin-block: var(--blocky-tile-content-inset) !important;
+          padding-block: var(--blocky-tile-content-inset) !important;
+        }
+        :host(:has(> hui-card-features[slot="features"])) .container:not(.inline) .content.vertical {
+          flex: 0 0 auto !important;
+          justify-content: flex-start !important;
+        }
+        ::slotted([slot="features"]) {
+          padding: 0 calc(var(--blocky-tile-content-inset) * 2) var(--ha-space-3) !important;
+        }
+        .container.inline ::slotted([slot="features-inline"]) {
+          width: calc(50% - var(--column-gap, 0px) / 2) !important;
+        }
+        .container.inline.has-features-below ::slotted([slot="features-inline"]) {
+          align-self: flex-start;
+          margin-block-start: calc(var(--blocky-tile-content-inset) * 2);
+        }
+        .container.inline.has-features-below ::slotted([slot="features"]) {
+          --ha-card-feature-column-gap: var(--blocky-gap-width) !important;
+          --ha-card-feature-divider: none !important;
+          --ha-card-feature-divider-inset: 0px !important;
+        }
+      ha-tile-icon:
+        $: |
+          :host {
+            --tile-icon-size: var(--blocky-tile-icon-size) !important;
           }
-        hui-card-feature:
-          $:
-            .: |
-              :host {
-                --feature-border-radius: 0 !important;
-              }
-            "*:first-child":
-              $:
-                ha-control-button:
-                  $: |
-                    .button {
-                      border-radius: 0 !important;
-                      background: var(--clr-background) !important;
-                      border: var(--border-width) solid var(--clr-background) !important;
-                    }
-                    .button::before {
-                      display: none;
-                    }
-                    .button[disabled] {
-                      background: var(--clr-background-card) !important;
-                    }
-                ha-control-number-buttons:
-                  $: |
-                    .value {
-                      border-radius: 0 !important;
-                      background: var(--clr-background) !important;
-                      border: var(--border-width) solid var(--clr-background);
-                    }
-                    .value::before {
-                      display: none;
-                    }
-                ha-control-slider:
-                  $: |
-                    .slider-track-bar {
-                      border-radius: 0 !important;
-                    }
-                    .slider-track-bar::after {
-                      border-radius: 0 !important;
-                    }
-                    .slider-track-cursor {
-                      border-radius: 0 !important;
-                      background: var(--clr-background-card) !important;
-                    }
-                    .slider-track-cursor::after {
-                      border-radius: 0 !important;
-                    }
-                ha-control-select:
-                  .: |
-                    :host {
-                      border-radius: 0 !important;
-                      height: unset !important;
-                    }
-                  $: |
-                    .container {
-                      --feature-button-spacing: var(--spacing) !important;
-                      display: flex !important;
-                      gap: var(--feature-button-spacing);
-                    }
-                    .container::before {
-                      display: none;
-                    }
-                    .option {
-                      border: var(--border-width) solid var(--clr-background);
-                      height: unset !important;
-                    }
-                    .option:not(.selected) {
-                      background: var(--clr-background);
-                    }
-                ha-control-select-menu:
-                  $: |
-                    .select-anchor {
-                      background: var(--clr-background) !important;
-                      border: var(--border-width) solid var(--clr-background);
-                    }
-                    .select-anchor::before {
-                      display: none;
-                    }
-    ha-state-control-humidifier-humidity:
-      $:
-        .: |
-          .buttons {
-            gap: var(--feature-button-spacing) !important;
-          }
-        ha-outlined-icon-button:
-          $: |
-            #button {
-              background: var(--clr-background);
-              border-radius: 0 !important;
+      hui-card-features:
+        $:
+          .: |
+            :host {
+              --feature-button-spacing: var(--blocky-feature-button-spacing) !important;
+              --feature-height: var(--blocky-feature-height) !important;
             }
-            #button.outlined {
-              --md-ripple-hover-color: var(--_outline-color);
-            }
-            #button.outlined::before {
-              display: none;
-            }
-            md-ripple {
-              margin: var(--border-width);
-            }
+          hui-card-feature:
+            $:
+              "*:first-child":
+                $:
+                  ha-control-select:
+                    $: |
+                      .option {
+                        border: var(--blocky-border-width) solid var(--clr-background);
+                        height: unset !important;
+                      }
+                      .option:not(.selected) {
+                        background: var(--clr-background);
+                      }
+                  ha-control-slider:
+                    $: |
+                      .slider-track-cursor {
+                        background: var(--clr-background-card) !important;
+                      }
+                      .slider-track-bar::after,
+                      .slider-track-cursor::after {
+                        border-radius: var(--ha-border-radius-square) !important;
+                      }
+                  ha-control-select-menu:
+                    $: |
+                      .select-anchor {
+                        background: var(--clr-background) !important;
+                        border: var(--blocky-border-width) solid var(--clr-background);
+                      }
+    ha-card:
+      $: |
+        ::slotted(#states.card-content) {
+          padding-inline: calc(var(--blocky-tile-content-inset) * 2) !important;
+        }
+    # Native climate and humidifier controls
     ha-state-control-climate-temperature:
       $:
-        .: |
-          .buttons {
-            gap: var(--feature-button-spacing) !important;
-          }
         ha-outlined-icon-button:
           $: |
-            #button {
-              background: var(--clr-background);
-              border-radius: 0 !important;
+            :host {
+              --ha-icon-button-background: var(--clr-background);
+              --ha-icon-button-border: none;
+              --ha-outlined-icon-button-outline-color: transparent;
             }
-            #button.outlined {
-              --md-ripple-hover-color: var(--_outline-color);
+            ha-button::part(base) {
+              background: transparent !important;
+              border: 0 !important;
+              border-radius: var(--ha-border-radius-square) !important;
             }
-            #button.outlined::before {
-              display: none;
+            ha-button::after {
+              border-radius: var(--ha-border-radius-square) !important;
             }
-            md-ripple {
-              margin: var(--border-width);
-            }
-    mmp-shortcuts:
+    ha-state-control-humidifier-humidity:
       $:
-        .mmp-shortcuts__buttons:
+        ha-outlined-icon-button:
+          $: |
+            :host {
+              --ha-icon-button-background: var(--clr-background);
+              --ha-icon-button-border: none;
+              --ha-outlined-icon-button-outline-color: transparent;
+            }
+            ha-button::part(base) {
+              background: transparent !important;
+              border: 0 !important;
+              border-radius: var(--ha-border-radius-square) !important;
+            }
+            ha-button::after {
+              border-radius: var(--ha-border-radius-square) !important;
+            }
+    # Custom card integrations
+    "* $$ hui-trend-graph-card-feature $": |
+      hui-graph-base {
+        border-radius: var(--ha-border-radius-square) !important;
+      }
+    "mini-media-player $":
+      .: |
+        .entity__artwork,
+        .entity__icon {
+          border-radius: var(--ha-border-radius-square) !important;
+        }
+        ha-card.--has-artwork[artwork='material'],
+        ha-card.--has-artwork[artwork*='cover'] {
+          --mmp-active-color: var(--mini-media-player-overlay-accent-color, var(--primary-color)) !important;
+        }
+    "vehicle-status-card $":
+      ".": |
+        :host {
+          --ha-card-border-radius: var(--ha-border-radius-square) !important;
+          --vic-icon-border-radius: var(--ha-border-radius-square) !important;
+          --vic-card-padding: var(--blocky-spacing) !important;
+          --vic-gutter-gap: var(--blocky-spacing) !important;
+        }
+        dialog {
+          border-radius: var(--ha-dialog-border-radius, var(--ha-border-radius-square)) !important;
+        }
+      vsc-buttons-group:
+        $:
           .: |
-            .mmp-shortcuts__button {
-              color: var(--clr-text);
-              border-radius: 0;
-              box-shadow: none;
-              transition: background .3s;
-              background: var(--clr-background);
-              border: var(--border-width) solid var(--clr-background);
+            :host {
+              --vic-card-padding: var(--blocky-spacing) !important;
+              --vic-gutter-gap: var(--blocky-spacing) !important;
             }
-            .mmp-shortcuts__button:hover {
-              background: var(--clr-background-card);
+          vsc-button-card-item:
+            $: |
+              :host {
+                --ha-card-border-radius: var(--ha-border-radius-square) !important;
+                --icon-border-radius: var(--ha-border-radius-square) !important;
+                --vic-card-padding: var(--blocky-spacing) !important;
+                --vic-gutter-gap: var(--blocky-spacing) !important;
+              }
+      vsc-buttons-grid:
+        $:
+          .: |
+            :host {
+              --vic-card-padding: var(--blocky-spacing) !important;
+              --vic-gutter-gap: var(--blocky-spacing) !important;
             }
+          vsc-button-single:
+            $: |
+              :host {
+                --ha-card-border-radius: var(--ha-border-radius-square) !important;
+                --vic-icon-border-radius: var(--ha-border-radius-square) !important;
+                --vic-card-padding: var(--blocky-spacing) !important;
+                --vic-gutter-gap: var(--blocky-spacing) !important;
+              }
+      vsc-range-info:
+        $:
+          .: |
+            :host {
+              --vic-card-padding: var(--blocky-spacing) !important;
+              --vic-gutter-gap: var(--blocky-spacing) !important;
+            }
+          vsc-range-item:
+            $:
+              .: |
+                :host {
+                  --vic-card-padding: var(--blocky-spacing) !important;
+                  --vic-gutter-gap: var(--blocky-spacing) !important;
+                }
+                .info-box.range {
+                  --vsc-bar-radius: var(--ha-border-radius-square) !important;
+                }
+              vsc-range-bar:
+                $: |
+                  .charge-target {
+                    border-radius: var(--ha-border-radius-square) !important;
+                  }
+      vsc-default-card:
+        $: |
+          :host {
+            --vic-card-padding: var(--blocky-spacing) !important;
+            --vic-gutter-gap: var(--blocky-spacing) !important;
+          }
+          .default-card {
+            padding: var(--blocky-spacing) !important;
+          }
+    # Button feedback is scoped here because UIX styles do not cross roots.
+    "* $$ ha-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+    "* $$ ha-outlined-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+  # Entity-row alignment and shared button feedback
+  uix-row-yaml: |
+    .: |
+      state-badge {
+        flex: 0 0 var(--blocky-tile-icon-size) !important;
+      }
+      .state {
+        padding-inline-end: calc(var(--blocky-spacing) * 2) !important;
+      }
+    "hui-generic-entity-row $": |
+      .value {
+        padding-inline-end: calc(var(--blocky-spacing) * 2) !important;
+      }
+    state-badge:
+      $: |
+        :host {
+          width: var(--blocky-tile-icon-size) !important;
+          height: var(--blocky-tile-icon-size) !important;
+        }
+    "* $$ ha-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+    "* $$ ha-outlined-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+  # Dialog-level button feedback
+  uix-dialog-yaml: |
+    "* $$ ha-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+    "* $$ ha-outlined-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+  # More-info controls and media-player sizing
+  uix-more-info-yaml: |
+    "* $$ ha-icon-button $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+    "* $$ ha-outlined-icon-button $": |
+      :host {
+        --ha-icon-button-background: var(--clr-background);
+        --ha-icon-button-border: none;
+        --ha-outlined-icon-button-outline-color: transparent;
+      }
+      ha-button::part(base) {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: var(--ha-border-radius-square) !important;
+      }
+      ha-button::after {
+        border-radius: var(--ha-border-radius-square) !important;
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+    "* $$ ha-icon-button-toggle $": |
+      ha-button::after {
+        transition: opacity var(--ha-ripple-hover-duration) linear;
+      }
+      ha-button::part(base) {
+        transition: color var(--ha-animation-duration-fast) linear !important;
+      }
+      ha-button::part(base)::before {
+        transition: opacity var(--ha-animation-duration-fast) linear !important;
+      }
+    "* $$ ha-control-switch $": |
+      .switch .background {
+        transition:
+          background-color var(--ha-animation-duration-fast) ease-in-out,
+          opacity var(--ha-ripple-hover-duration) linear !important;
+      }
+    "* $$ more-info-media_player $": |
+      .center-control {
+        --ha-button-height: var(--blocky-more-info-control-size) !important;
+        width: var(--blocky-more-info-control-size) !important;
+        height: var(--blocky-more-info-control-size) !important;
+      }
+      .center-control::part(base) {
+        width: var(--blocky-more-info-control-size);
+        height: var(--blocky-more-info-control-size);
+        padding: 0;
+      }
 
+  # Shared light/dark palettes; variants only replace their accent assignments.
   modes:
     light: &light
       rgb-background: var(--rgb-white)
@@ -835,12 +1035,10 @@ Blocky Red:
   modes:
     light:
       <<: *light
-      rgb-primary-dark: "124, 24, 24"
-      rgb-primary-light: "213, 68, 68"
-      primary-color: "#B22222" #The RGB value of rgb-red as variables aren't supported in this field
+      primary-color: "#B22222"
     dark:
       <<: *dark
-      primary-color: "#FF6347" #The RGB value of rgb-red as variables aren't supported in this field
+      primary-color: "#FF6347"
 
 Blocky Green:
   <<: *base
@@ -861,10 +1059,10 @@ Blocky Green:
   modes:
     light:
       <<: *light
-      primary-color: "#228B22" #The RGB value of rgb-green as variables aren't supported in this field
+      primary-color: "#228B22"
     dark:
       <<: *dark
-      primary-color: "#32CD32" #The RGB value of rgb-green as variables aren't supported in this field
+      primary-color: "#32CD32"
 
 Blocky Purple:
   <<: *base
@@ -885,10 +1083,10 @@ Blocky Purple:
   modes:
     light:
       <<: *light
-      primary-color: "#800080" #The RGB value of rgb-purple as variables aren't supported in this field
+      primary-color: "#800080"
     dark:
       <<: *dark
-      primary-color: "#9370DB" #The RGB value of rgb-purple as variables aren't supported in this field
+      primary-color: "#9370DB"
 
 Blocky Yellow:
   <<: *base
@@ -909,10 +1107,10 @@ Blocky Yellow:
   modes:
     light:
       <<: *light
-      primary-color: "#DAA520" #The RGB value of rgb-yellow as variables aren't supported in this field
+      primary-color: "#DAA520"
     dark:
       <<: *dark
-      primary-color: "#FFD700" #The RGB value of rgb-yellow as variables aren't supported in this field
+      primary-color: "#FFD700"
 
 Blocky Orange:
   <<: *base
@@ -933,10 +1131,10 @@ Blocky Orange:
   modes:
     light:
       <<: *light
-      primary-color: "#FFA500" #The RGB value of rgb-orange as variables aren't supported in this field
+      primary-color: "#FFA500"
     dark:
       <<: *dark
-      primary-color: "#FF8C00" #The RGB value of rgb-orange as variables aren't supported in this field
+      primary-color: "#FF8C00"
 
 Blocky Pink:
   <<: *base
@@ -957,10 +1155,10 @@ Blocky Pink:
   modes:
     light:
       <<: *light
-      primary-color: "#FF69B4" #The RGB value of rgb-pink as variables aren't supported in this field
+      primary-color: "#FF69B4"
     dark:
       <<: *dark
-      primary-color: "#FF1493" #The RGB value of rgb-pink as variables aren't supported in this field
+      primary-color: "#FFC0CB"
 
 Blocky Teal:
   <<: *base
@@ -981,7 +1179,7 @@ Blocky Teal:
   modes:
     light:
       <<: *light
-      primary-color: "#008080" #The RGB value of rgb-teal as variables aren't supported in this field
+      primary-color: "#008080"
     dark:
       <<: *dark
-      primary-color: "#008B8B" #The RGB value of rgb-teal as variables aren't supported in this field
+      primary-color: "#20B2AA"
