@@ -82,6 +82,14 @@ Blocky: &base
   clr-yellow-darker: "rgb(var(--rgb-yellow-darker))"
   clr-yellow-lighter: "rgb(var(--rgb-yellow-lighter))"
 
+  clr-pale-yellow: "rgb(var(--rgb-pale-yellow))"
+  clr-pale-yellow-darker: "rgb(var(--rgb-pale-yellow-darker))"
+  clr-pale-yellow-lighter: "rgb(var(--rgb-pale-yellow-lighter))"
+
+  clr-peach: "rgb(var(--rgb-peach))"
+  clr-peach-darker: "rgb(var(--rgb-peach-darker))"
+  clr-peach-lighter: "rgb(var(--rgb-peach-lighter))"
+
   clr-blue: "rgb(var(--rgb-blue))"
   clr-blue-darker: "rgb(var(--rgb-blue-darker))"
   clr-blue-lighter: "rgb(var(--rgb-blue-lighter))"
@@ -89,6 +97,10 @@ Blocky: &base
   clr-teal: "rgb(var(--rgb-teal))"
   clr-teal-darker: "rgb(var(--rgb-teal-darker))"
   clr-teal-lighter: "rgb(var(--rgb-teal-lighter))"
+
+  clr-sea-green: "rgb(var(--rgb-sea-green))"
+  clr-sea-green-darker: "rgb(var(--rgb-sea-green-darker))"
+  clr-sea-green-lighter: "rgb(var(--rgb-sea-green-lighter))"
 
   clr-green: "rgb(var(--rgb-green))"
   clr-green-darker: "rgb(var(--rgb-green-darker))"
@@ -150,8 +162,11 @@ Blocky: &base
   pink-color: var(--clr-pink)
   orange-color: var(--clr-orange)
   yellow-color: var(--clr-yellow)
+  pale-yellow-color: var(--clr-pale-yellow)
+  peach-color: var(--clr-peach)
   blue-color: var(--clr-blue)
   teal-color: var(--clr-teal)
+  sea-green-color: var(--clr-sea-green)
   green-color: var(--clr-green)
   brown-color: var(--clr-brown)
   purple-color: var(--clr-purple)
@@ -531,6 +546,17 @@ Blocky: &base
           flex: 0 0 auto !important;
           justify-content: flex-start !important;
         }
+        :host(:has(> hui-card-features[slot="features"])):not(:has(> ha-tile-info[slot="info"] > [slot="secondary"])) .container:not(.inline) .content:not(.vertical) {
+          flex: 1 1 auto !important;
+          align-items: center !important;
+        }
+        :host(:has(> hui-card-features[slot="features"])):not(:has(> ha-tile-info[slot="info"] > [slot="secondary"])) .container:not(.inline) .content.vertical {
+          flex: 1 1 auto !important;
+          justify-content: center !important;
+        }
+        :host(:has(> hui-card-features[slot="features"])):not(:has(> ha-tile-info[slot="info"] > [slot="secondary"])) .container.inline.has-features-below .content:not(.vertical) {
+          align-items: center !important;
+        }
         ::slotted([slot="features"]) {
           padding: 0 calc(var(--blocky-tile-content-inset) * 2) var(--ha-space-3) !important;
         }
@@ -641,78 +667,81 @@ Blocky: &base
         ha-card.--has-artwork[artwork*='cover'] {
           --mmp-active-color: var(--mini-media-player-overlay-accent-color, var(--primary-color)) !important;
         }
-    "vehicle-status-card $":
-      ".": |
-        :host {
-          --ha-card-border-radius: var(--ha-border-radius-square) !important;
-          --vic-icon-border-radius: var(--ha-border-radius-square) !important;
-          --vic-card-padding: var(--blocky-spacing) !important;
-          --vic-gutter-gap: var(--blocky-spacing) !important;
-        }
-        dialog {
-          border-radius: var(--ha-dialog-border-radius, var(--ha-border-radius-square)) !important;
-        }
-      vsc-buttons-group:
-        $:
-          .: |
-            :host {
-              --vic-card-padding: var(--blocky-spacing) !important;
-              --vic-gutter-gap: var(--blocky-spacing) !important;
-            }
-          vsc-button-card-item:
-            $: |
-              :host {
-                --ha-card-border-radius: var(--ha-border-radius-square) !important;
-                --icon-border-radius: var(--ha-border-radius-square) !important;
-                --vic-card-padding: var(--blocky-spacing) !important;
-                --vic-gutter-gap: var(--blocky-spacing) !important;
-              }
-      vsc-buttons-grid:
-        $:
-          .: |
-            :host {
-              --vic-card-padding: var(--blocky-spacing) !important;
-              --vic-gutter-gap: var(--blocky-spacing) !important;
-            }
-          vsc-button-single:
-            $: |
-              :host {
-                --ha-card-border-radius: var(--ha-border-radius-square) !important;
-                --vic-icon-border-radius: var(--ha-border-radius-square) !important;
-                --vic-card-padding: var(--blocky-spacing) !important;
-                --vic-gutter-gap: var(--blocky-spacing) !important;
-              }
-      vsc-range-info:
-        $:
-          .: |
-            :host {
-              --vic-card-padding: var(--blocky-spacing) !important;
-              --vic-gutter-gap: var(--blocky-spacing) !important;
-            }
-          vsc-range-item:
-            $:
-              .: |
-                :host {
-                  --vic-card-padding: var(--blocky-spacing) !important;
-                  --vic-gutter-gap: var(--blocky-spacing) !important;
-                }
-                .info-box.range {
-                  --vsc-bar-radius: var(--ha-border-radius-square) !important;
-                }
-              vsc-range-bar:
-                $: |
-                  .charge-target {
-                    border-radius: var(--ha-border-radius-square) !important;
-                  }
-      vsc-default-card:
-        $: |
-          :host {
-            --vic-card-padding: var(--blocky-spacing) !important;
-            --vic-gutter-gap: var(--blocky-spacing) !important;
-          }
-          .default-card {
-            padding: var(--blocky-spacing) !important;
-          }
+    "* $$ vehicle-status-card $": |
+      :host {
+        --ha-card-border-radius: var(--ha-border-radius-square) !important;
+        --vic-icon-border-radius: var(--ha-border-radius-square) !important;
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+      dialog {
+        border-radius: var(--ha-dialog-border-radius, var(--ha-border-radius-square)) !important;
+      }
+    "* $$ vsc-indicator-row $": |
+      .indicator-row-container {
+        gap: var(--blocky-spacing) !important;
+      }
+    "* $$ vsc-buttons-group $": |
+      :host {
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+    "* $$ vsc-button-card-item $": |
+      :host {
+        --ha-card-border-radius: var(--ha-border-radius-square) !important;
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+    "* $$ vsc-btn-shape-icon $": |
+      :host {
+        --icon-border-radius: var(--ha-border-radius-square) !important;
+      }
+      .shape-icon {
+        border-radius: var(--ha-border-radius-square) !important;
+      }
+    "* $$ vsc-buttons-grid $": |
+      :host {
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+    "* $$ vsc-button-single $": |
+      :host {
+        --ha-card-border-radius: var(--ha-border-radius-square) !important;
+        --vic-icon-border-radius: var(--ha-border-radius-square) !important;
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+      .item-icon .icon-background,
+      .icon-picture {
+        border-radius: var(--ha-border-radius-square) !important;
+      }
+    "* $$ vsc-range-info $": |
+      :host {
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+    "* $$ vsc-range-item $": |
+      :host {
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+      .info-box.range {
+        --vsc-bar-radius: var(--ha-border-radius-square) !important;
+      }
+    "* $$ vsc-range-bar $": |
+      .fuel-container,
+      .fuel-container::before,
+      .charge-target {
+        border-radius: var(--ha-border-radius-square) !important;
+      }
+    "* $$ vsc-default-card $": |
+      :host {
+        --vic-card-padding: var(--blocky-spacing) !important;
+        --vic-gutter-gap: var(--blocky-spacing) !important;
+      }
+      .default-card {
+        padding: var(--blocky-spacing) !important;
+      }
     # Button feedback is scoped here because UIX styles do not cross roots.
     "* $$ ha-icon-button $": |
       ha-button::after {
@@ -854,6 +883,14 @@ Blocky: &base
       rgb-yellow-darker: "153, 115, 22"
       rgb-yellow-lighter: "255, 198, 77"
 
+      rgb-pale-yellow: "255, 241, 118"
+      rgb-pale-yellow-darker: "251, 192, 45"
+      rgb-pale-yellow-lighter: "255, 249, 196"
+
+      rgb-peach: "255, 224, 178"
+      rgb-peach-darker: "255, 183, 77"
+      rgb-peach-lighter: "255, 243, 224"
+
       rgb-blue: "30, 144, 255"
       rgb-blue-darker: "21, 101, 179"
       rgb-blue-lighter: "79, 180, 255"
@@ -861,6 +898,10 @@ Blocky: &base
       rgb-teal: "0, 128, 128"
       rgb-teal-darker: "0, 90, 90"
       rgb-teal-lighter: "51, 153, 153"
+
+      rgb-sea-green: "46, 139, 87"
+      rgb-sea-green-darker: "27, 94, 58"
+      rgb-sea-green-lighter: "102, 187, 138"
 
       rgb-green: "34, 139, 34"
       rgb-green-darker: "24, 97, 24"
@@ -874,13 +915,13 @@ Blocky: &base
       rgb-purple-darker: "90, 0, 90"
       rgb-purple-lighter: "153, 51, 153"
 
-      rgb-deep-purple: "75, 0, 130"
-      rgb-deep-purple-darker: "52, 0, 91"
-      rgb-deep-purple-lighter: "102, 51, 153"
+      rgb-deep-purple: "106, 13, 173"
+      rgb-deep-purple-darker: "74, 9, 121"
+      rgb-deep-purple-lighter: "150, 55, 218"
 
-      rgb-indigo: "75, 0, 130"
-      rgb-indigo-darker: "52, 0, 91"
-      rgb-indigo-lighter: "102, 51, 153"
+      rgb-indigo: "63, 81, 181"
+      rgb-indigo-darker: "44, 56, 126"
+      rgb-indigo-lighter: "117, 125, 232"
 
       rgb-light-blue: "173, 216, 230"
       rgb-light-blue-darker: "121, 151, 161"
@@ -894,9 +935,9 @@ Blocky: &base
       rgb-light-green-darker: "101, 167, 101"
       rgb-light-green-lighter: "173, 255, 173"
 
-      rgb-lime: "50, 205, 50"
-      rgb-lime-darker: "35, 144, 35"
-      rgb-lime-lighter: "101, 255, 101"
+      rgb-lime: "154, 205, 50"
+      rgb-lime-darker: "107, 142, 35"
+      rgb-lime-lighter: "192, 230, 100"
 
       rgb-amber: "255, 191, 0"
       rgb-amber-darker: "179, 134, 0"
@@ -957,6 +998,14 @@ Blocky: &base
       rgb-yellow-darker: "218, 165, 32"
       rgb-yellow-lighter: "255, 230, 77"
 
+      rgb-pale-yellow: "255, 245, 157"
+      rgb-pale-yellow-darker: "249, 168, 37"
+      rgb-pale-yellow-lighter: "255, 253, 231"
+
+      rgb-peach: "255, 209, 128"
+      rgb-peach-darker: "255, 171, 64"
+      rgb-peach-lighter: "255, 224, 178"
+
       rgb-blue: "30, 144, 255"
       rgb-blue-darker: "21, 101, 179"
       rgb-blue-lighter: "79, 180, 255"
@@ -964,6 +1013,10 @@ Blocky: &base
       rgb-teal: "32, 178, 170"
       rgb-teal-darker: "0, 128, 128"
       rgb-teal-lighter: "51, 204, 204"
+
+      rgb-sea-green: "46, 139, 87"
+      rgb-sea-green-darker: "27, 94, 58"
+      rgb-sea-green-lighter: "102, 187, 138"
 
       rgb-green: "50, 205, 50"
       rgb-green-darker: "34, 139, 34"
@@ -981,9 +1034,9 @@ Blocky: &base
       rgb-deep-purple-darker: "75, 0, 130"
       rgb-deep-purple-lighter: "102, 51, 153"
 
-      rgb-indigo: "75, 0, 130"
-      rgb-indigo-darker: "52, 0, 91"
-      rgb-indigo-lighter: "102, 51, 153"
+      rgb-indigo: "121, 134, 203"
+      rgb-indigo-darker: "85, 99, 173"
+      rgb-indigo-lighter: "159, 168, 218"
 
       rgb-light-blue: "173, 216, 230"
       rgb-light-blue-darker: "121, 151, 161"
@@ -997,9 +1050,9 @@ Blocky: &base
       rgb-light-green-darker: "101, 167, 101"
       rgb-light-green-lighter: "173, 255, 173"
 
-      rgb-lime: "50, 205, 50"
-      rgb-lime-darker: "35, 144, 35"
-      rgb-lime-lighter: "101, 255, 101"
+      rgb-lime: "154, 205, 50"
+      rgb-lime-darker: "107, 142, 35"
+      rgb-lime-lighter: "192, 230, 100"
 
       rgb-amber: "255, 191, 0"
       rgb-amber-darker: "179, 134, 0"
@@ -1027,8 +1080,8 @@ Blocky Red:
   rgb-primary-light: var(--rgb-red-lighter)
   clr-secondary: var(--clr-pink)
   rgb-secondary: var(--rgb-pink)
-  clr-tertiary: var(--clr-orange)
-  rgb-tertiary: var(--rgb-orange)
+  clr-tertiary: var(--clr-deep-orange)
+  rgb-tertiary: var(--rgb-deep-orange)
   clr-quaternary: var(--clr-yellow)
   rgb-quaternary: var(--rgb-yellow)
 
@@ -1051,8 +1104,8 @@ Blocky Green:
   rgb-primary-light: var(--rgb-green-lighter)
   clr-secondary: var(--clr-teal)
   rgb-secondary: var(--rgb-teal)
-  clr-tertiary: var(--clr-lime)
-  rgb-tertiary: var(--rgb-lime)
+  clr-tertiary: var(--clr-sea-green)
+  rgb-tertiary: var(--rgb-sea-green)
   clr-quaternary: var(--clr-light-green)
   rgb-quaternary: var(--rgb-light-green)
 
@@ -1097,12 +1150,12 @@ Blocky Yellow:
   rgb-primary-dark: var(--rgb-yellow-darker)
   clr-primary-light: var(--clr-yellow-lighter)
   rgb-primary-light: var(--rgb-yellow-lighter)
-  clr-secondary: var(--clr-orange)
-  rgb-secondary: var(--rgb-orange)
-  clr-tertiary: var(--clr-red)
-  rgb-tertiary: var(--rgb-red)
-  clr-quaternary: var(--clr-amber)
-  rgb-quaternary: var(--rgb-amber)
+  clr-secondary: var(--clr-pale-yellow)
+  rgb-secondary: var(--rgb-pale-yellow)
+  clr-tertiary: var(--clr-deep-orange)
+  rgb-tertiary: var(--rgb-deep-orange)
+  clr-quaternary: var(--clr-red)
+  rgb-quaternary: var(--rgb-red)
 
   modes:
     light:
@@ -1121,12 +1174,12 @@ Blocky Orange:
   rgb-primary-dark: var(--rgb-orange-darker)
   clr-primary-light: var(--clr-orange-lighter)
   rgb-primary-light: var(--rgb-orange-lighter)
-  clr-secondary: var(--clr-yellow)
-  rgb-secondary: var(--rgb-yellow)
-  clr-tertiary: var(--clr-red)
-  rgb-tertiary: var(--rgb-red)
-  clr-quaternary: var(--clr-amber)
-  rgb-quaternary: var(--rgb-amber)
+  clr-secondary: var(--clr-peach)
+  rgb-secondary: var(--rgb-peach)
+  clr-tertiary: var(--clr-deep-orange)
+  rgb-tertiary: var(--rgb-deep-orange)
+  clr-quaternary: var(--clr-brown)
+  rgb-quaternary: var(--rgb-brown)
 
   modes:
     light:
