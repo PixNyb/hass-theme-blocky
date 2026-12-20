@@ -764,6 +764,9 @@ Blocky: &base
       .value {
         padding-inline-end: calc(var(--blocky-spacing) * 2) !important;
       }
+      .row > slot::slotted(*) {
+        margin-inline-end: calc(var(--blocky-spacing) * 2) !important;
+      }
     state-badge:
       $: |
         :host {
